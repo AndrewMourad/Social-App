@@ -1,0 +1,149 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Grotesk:wght@300..700&family=Syne:wght@400..800&display=swap");
+
+@import "tailwindcss";
+@import "@heroui/styles";
+
+@theme {
+  --color-ink: #000000;
+  --color-surface: #ffffff;
+  --color-main: #1f1e28;
+
+  --color-yellow: #ffdf00;
+  --color-pink: #ff90e8;
+  --color-blue: #90dbf4;
+  --color-green: #b8f28b;
+  --color-orange: #ff9f68;
+
+  --font-inter: "Inter", sans-serif;
+  --font-space: "Space Grotesk", sans-serif;
+  --font-syne: "Syne", sans-serif;
+
+  --radius-base: 0px;
+
+  --border-width-thin: 2px;
+  --border-width-base: 3px;
+  --border-width-thick: 4px;
+
+  --shadow-hard-sm: 3px 3px 0 0 var(--color-ink);
+  --shadow-hard: 5px 5px 0 0 var(--color-ink);
+  --shadow-hard-lg: 8px 8px 0 0 var(--color-ink);
+
+  --shadow-hard-sm-hover: 4px 4px 0 0 var(--color-ink);
+  --shadow-hard-hover: 7px 7px 0 0 var(--color-ink);
+  --shadow-hard-lg-hover: 10px 10px 0 0 var(--color-ink);
+}
+
+body {
+  font-family: var(--font-inter);
+  background-color: var(--color-main);
+}
+
+@utility interactive {
+  border-style: solid;
+  border-width: var(--border-width-base);
+  border-color: var(--color-ink);
+  border-radius: var(--radius-base);
+  box-shadow: var(--shadow-hard);
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+  cursor: pointer;
+
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-hard-hover);
+  }
+
+  &:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 3px;
+  }
+}
+
+@utility interactive-on-dark {
+  border-style: solid;
+  border-width: var(--border-width-base);
+  border-color: var(--color-ink);
+  border-radius: var(--radius-base);
+  box-shadow: 5px 5px 0 0 var(--color-surface);
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+  cursor: pointer;
+
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 0 var(--color-surface);
+  }
+
+  &:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 3px;
+  }
+}
+
+@utility interactive-on-white {
+  border: var(--border-width-thin) solid var(--color-ink);
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease;
+
+  &:hover {
+    background-color: var(--color-yellow);
+    transform: translate(-1px, -1px);
+  }
+
+  &:active {
+    transform: translate(1px, 1px);
+  }
+}
+
+@utility input {
+  border-style: solid !important;
+  border-width: var(--border-width-base) !important;
+  border-color: var(--color-ink) !important;
+  border-radius: var(--radius-base) !important;
+  box-shadow: var(--shadow-hard-sm) !important;
+  background-color: var(--color-surface) !important;
+  outline: none !important;
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+
+  &:focus {
+    box-shadow: var(--shadow-hard) !important;
+    transform: translate(-1px, -1px);
+    outline: 3px solid var(--color-blue) !important;
+    outline-offset: 2px !important;
+  }
+}
+
+@utility select {
+  border-style: solid;
+  border-width: var(--border-width-base);
+  border-color: var(--color-ink);
+  border-radius: var(--radius-base);
+  box-shadow: var(--shadow-hard-sm);
+  background-color: var(--color-surface);
+  cursor: pointer;
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+
+  &:focus {
+    box-shadow: var(--shadow-hard);
+    transform: translate(-1px, -1px);
+    outline: 3px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+}
